@@ -1,1 +1,413 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Auditoria Estratégica & Proposta | FNW</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet"><style>:root{--bg-dark:#09090b;--card-bg:#18181b;--accent:#38bdf8;--accent-hover:#0284c7;--text-main:#f8fafc;--text-muted:#a1a1aa;--border:#27272a;--danger:#ef4444;--success:#10b981;--success-hover:#059669}body{font-family:'Inter',sans-serif;background-color:var(--bg-dark);color:var(--text-main);margin:0;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}.container{background-color:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:40px 30px;width:100%;max-width:500px;box-shadow:0 20px 40px rgba(0,0,0,0.8);position:relative;overflow:hidden}h2{color:var(--text-main);text-align:center;margin-bottom:30px;font-size:24px;font-weight:800;letter-spacing:-0.5px}h2 span{color:var(--accent)}.step{display:none;animation:fadeIn 0.5s ease forwards}.step.active{display:block}@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}label{display:block;margin-bottom:10px;font-weight:600;color:var(--text-main);font-size:14px}input,select,textarea{width:100%;padding:14px;margin-bottom:25px;background-color:#09090b;border:1px solid var(--border);border-radius:8px;color:var(--text-main);font-size:15px;box-sizing:border-box;transition:all 0.3s ease}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,0.2)}button{background-color:var(--accent);color:#fff;border:none;padding:16px 20px;font-size:16px;font-weight:800;border-radius:8px;cursor:pointer;width:100%;transition:all 0.3s;text-transform:uppercase;letter-spacing:0.5px}button:hover{background-color:var(--accent-hover);transform:translateY(-2px)}.btn-success{background-color:var(--success)}.btn-success:hover{background-color:var(--success-hover)}.btn-outline-danger{background-color:transparent;border:1px solid var(--danger);color:var(--danger);margin-top:15px;font-size:14px;text-transform:none;letter-spacing:normal}.btn-outline-danger:hover{background-color:rgba(239,68,68,0.1);transform:none}.progress-bar-container{width:100%;height:6px;background-color:var(--border);border-radius:3px;margin-bottom:30px;overflow:hidden;display:none}.progress-bar{height:100%;background-color:var(--accent);width:0%;transition:width 0.4s ease}.info-box{background:rgba(56,189,248,0.05);border-left:4px solid var(--accent);padding:14px;margin-bottom:25px;font-size:13px;color:var(--text-muted);border-radius:4px;line-height:1.5}.dashboard-card{background:#09090b;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:25px;display:flex;justify-content:space-between;align-items:center}.dash-item{text-align:center;width:45%}.dash-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}.dash-value{font-size:28px;font-weight:800}.val-danger{color:var(--danger)}.val-success{color:var(--success)}.vs-badge{background:var(--border);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}.loading-view{text-align:center;padding:40px 0;display:none}.spinner{border:4px solid rgba(255,255,255,0.1);border-top:4px solid var(--accent);border-radius:50%;width:40px;height:40px;animation:spin 1s linear infinite;margin:0 auto 20px auto}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.circular-chart{display:block;margin:10px auto;max-width:160px;max-height:250px}.circle-bg{fill:none;stroke:#27272a;stroke-width:2.5}.circle{fill:none;stroke-width:2.5;stroke-linecap:round;transition:stroke-dasharray 1.5s ease-out}.circular-chart.green .circle{stroke:var(--success)}.percentage{fill:#fff;font-family:'Inter',sans-serif;font-weight:800;font-size:8px;text-anchor:middle}.link-whatsapp{display:block;text-align:center;color:var(--accent);font-size:13px;margin-top:20px;text-decoration:none;font-weight:600}.link-whatsapp:hover{text-decoration:underline}</style></head><body><div class="container"><h2>Auditoria <span>Executiva</span></h2><div class="progress-bar-container" id="progressContainer"><div class="progress-bar" id="progressBar"></div></div><div class="step active" id="step-0"><div class="info-box">Acesso restrito a gestores da operação. O sistema fará o cruzamento e exibição dos logs gerados na sua base.</div><label>Chave de Acesso Exclusiva:</label><input type="password" id="senhaAcesso" placeholder="Insira sua senha" autocomplete="new-password"><button onclick="validarSenha()">Validar Acesso Seguro</button><a href="https://wa.me/5511911595028?text=Olá,%20preciso%20da%20chave%20de%20acesso%20para%20a%20auditoria%20do%20LST." target="_blank" class="link-whatsapp">Não possui a chave? Solicite ao gestor aqui.</a></div><div class="step" id="step-1"><h3 style="text-align:center;color:var(--text-main);margin-top:0">Performance Auditada</h3><p style="text-align:center;font-size:14px;color:var(--text-muted);margin-bottom:25px">O sistema processou seu funil. Veja a diferença do volume necessário para gerar vendas:</p><div class="dashboard-card"><div class="dash-item"><div class="dash-label">Antes do LST</div><div class="dash-value val-danger" id="valAnterior">1.8%</div></div><div class="vs-badge">VS</div><div class="dash-item" style="background:rgba(16,185,129,0.1);padding:10px;border-radius:8px;border:1px solid var(--success)"><div class="dash-label" style="color:var(--success)">Atual (Com LST)</div><div class="dash-value val-success" id="valAtual">5.0%</div></div></div><div class="info-box" style="background:rgba(16,185,129,0.05);border-left-color:var(--success)"><b>Impacto Direto:</b> Dobramos a sua taxa de conversão. Você costumava precisar de muito mais leads sujos para fechar um contrato. O LST filtrou os curiosos e otimizou drasticamente o seu Custo de Aquisição (CAC).</div><button onclick="proximaEtapa(2,50)">Avançar para Avaliação</button></div><div class="step" id="step-2"><label>Com base nos números acima, qual o seu momento de decisão para manter ou escalar a automação?</label><select id="urgencia"><option value="45">Urgente: Preciso blindar a operação e não perder leads agora.</option><option value="20">Planejamento: Quero estruturar para os próximos meses.</option><option value="0">Curiosidade: Apenas avaliando, sem pressa no momento.</option></select><label>De 0 a 10, qual seu nível de satisfação com o LST aplicado na sua operação?</label><select id="nps"><option value="10">10 - Indispensável para minha operação</option><option value="9">9 - Muito Satisfeito</option><option value="8">8 - Satisfeito</option><option value="7">7 - Razoável</option><option value="5">Abaixo de 7</option></select><label>Quais clínicas e gestores você tem para indicar ao nosso ecossistema privado?</label><select id="qtdIndicacoes" onchange="verificarIndicacao()"><option value="0">Nenhum no momento</option><option value="5">1 a 3 parceiros de alto nível</option><option value="10">Mais de 3 parceiros estratégicos</option></select><div id="bloco-indicados" style="display:none;animation:fadeIn 0.3s"><label>Informe Nome e WhatsApp dos indicados (Desbloqueia bônus especial):</label><textarea id="detalhesContatos" rows="2" placeholder="Ex: Clínica Exemplo - (11) 99999-9999"></textarea></div><button onclick="processarDiagnostico()" style="margin-top:15px">Gerar Diagnóstico Final</button></div><div class="loading-view" id="loadingView"><div class="spinner"></div><h3 style="color:var(--accent)">Consolidando Avaliação...</h3><p style="color:var(--text-muted);font-size:14px">Calculando score executivo e preparando ambiente.</p></div><div class="step" id="step-sucesso" style="text-align:center"><svg viewBox="0 0 36 36" class="circular-chart green" id="scoreChart"><path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="circle" id="scoreCircle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><text x="18" y="20.35" class="percentage" id="scoreText">0</text></svg><h3 id="textoResultadoTitulo" style="margin-top:10px;color:var(--success);font-size:22px">Parabéns!</h3><p id="textoResultadoSub" style="color:var(--text-main);font-size:15px;margin-bottom:30px;line-height:1.5">Você conseguiu otimizar seus resultados comerciais e o LST se mostrou <b>indispensável</b> para o crescimento da sua operação.</p><button class="btn-success" onclick="irParaProposta()">Quero manter a qualificação ativa</button><button class="btn-outline-danger" onclick="cancelarLST()">Parar de receber leads qualificados</button></div></div><script>const DADOS_CLIENTE={senhaCorreta:"ALPHA2026",conversaoAnterior:"1.8%",conversaoAtual:"5.0%"};document.getElementById("valAnterior").innerText=DADOS_CLIENTE.conversaoAnterior;document.getElementById("valAtual").innerText=DADOS_CLIENTE.conversaoAtual;function validarSenha(){var a=document.getElementById("senhaAcesso").value.trim().toUpperCase();a===DADOS_CLIENTE.senhaCorreta?(document.getElementById("step-0").classList.remove("active"),document.getElementById("step-1").classList.add("active"),document.getElementById("progressContainer").style.display="block",atualizarProgresso(25)):alert("Acesso Negado. Chave de governança inválida.")}function proximaEtapa(a,b){document.querySelectorAll(".step").forEach(c=>c.classList.remove("active"));document.getElementById("step-"+a).classList.add("active");atualizarProgresso(b)}function atualizarProgresso(a){document.getElementById("progressBar").style.width=a+"%"}function verificarIndicacao(){var a=document.getElementById("qtdIndicacoes").value;document.getElementById("bloco-indicados").style.display="0"!==a?"block":"none"}function processarDiagnostico(){document.querySelectorAll(".step").forEach(a=>a.classList.remove("active"));document.getElementById("progressContainer").style.display="none";document.getElementById("loadingView").style.display="block";var a=parseInt(document.getElementById("urgencia").value)||0,b=parseInt(document.getElementById("nps").value)||0,c=parseInt(document.getElementById("qtdIndicacoes").value)||0,d=10===b?45:b>=8?25:7===b?10:0,e=a+d+c;100<e&&(e=100);setTimeout(()=>{document.getElementById("loadingView").style.display="none";mostrarSucesso(e)},2000)}function mostrarSucesso(a){document.getElementById("step-sucesso").classList.add("active");setTimeout(()=>{document.getElementById("scoreCircle").setAttribute("stroke-dasharray",a+", 100");animarNumero("scoreText",0,a,1500)},200)}function animarNumero(a,b,c,d){let e=document.getElementById(a),f=null,g=h=>{f||(f=h);let i=Math.min((h-f)/d,1);e.innerHTML=Math.floor(i*(c-b)+b);i<1&&window.requestAnimationFrame(g)};window.requestAnimationFrame(g)}function irParaProposta(){alert("O cliente clicou no botão verde. Aqui ele será direcionado para a página da Proposta (Autoatendimento)!")}function cancelarLST(){confirm("Tem certeza que deseja PARAR de receber leads qualificados e voltar a atender curiosos no WhatsApp?")&&alert("Sua solicitação de cancelamento foi registrada.")};</script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoria Estratégica & Proposta | FNW</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --card-bg: #18181b;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #a1a1aa;
+            --border: #27272a;
+            --danger: #ef4444;
+            --success: #10b981;
+            --success-hover: #059669;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h2 {
+            color: var(--text-main);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        h2 span { color: var(--accent); }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .step.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 25px;
+            background-color: #09090b;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        button {
+            background-color: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 16px 20px;
+            font-size: 16px;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+        
+        .btn-success { background-color: var(--success); }
+        .btn-success:hover { background-color: var(--success-hover); }
+
+        .btn-outline-danger {
+            background-color: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            margin-top: 15px;
+            font-size: 14px;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+        .btn-outline-danger:hover { background-color: rgba(239, 68, 68, 0.1); transform: none; }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background-color: var(--border);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            display: none;
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: var(--accent);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .info-box {
+            background: rgba(56, 189, 248, 0.05);
+            border-left: 4px solid var(--accent);
+            padding: 14px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+
+        .dashboard-card {
+            background: #09090b;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dash-item { text-align: center; width: 45%; }
+        .dash-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;}
+        .dash-value { font-size: 28px; font-weight: 800; }
+        .val-danger { color: var(--danger); }
+        .val-success { color: var(--success); }
+        .vs-badge { background: var(--border); padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+
+        .loading-view {
+            text-align: center;
+            padding: 40px 0;
+            display: none;
+        }
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .circular-chart {
+            display: block;
+            margin: 10px auto;
+            max-width: 160px;
+            max-height: 250px;
+        }
+        .circle-bg { fill: none; stroke: #27272a; stroke-width: 2.5; }
+        .circle { fill: none; stroke-width: 2.5; stroke-linecap: round; transition: stroke-dasharray 1.5s ease-out; }
+        .circular-chart.green .circle { stroke: var(--success); }
+        .percentage { fill: #fff; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 8px; text-anchor: middle; }
+
+        .link-whatsapp {
+            display: block;
+            text-align: center;
+            color: var(--accent);
+            font-size: 13px;
+            margin-top: 20px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .link-whatsapp:hover { text-decoration: underline; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Auditoria <span>Executiva</span></h2>
+    
+    <div class="progress-bar-container" id="progressContainer">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="step active" id="step-0">
+        <div class="info-box">Acesso restrito a gestores da operação. O sistema fará o cruzamento e exibição dos logs gerados na sua base.</div>
+        <label>Chave de Acesso Exclusiva:</label>
+        <input type="password" id="senhaAcesso" placeholder="Insira sua senha" autocomplete="new-password">
+        <button onclick="validarSenha()">Validar Acesso Seguro</button>
+        
+        <a href="https://wa.me/5511911595028?text=Olá,%20preciso%20da%20chave%20de%20acesso%20para%20a%20auditoria%20do%20LST." target="_blank" class="link-whatsapp">
+            Não possui a chave? Solicite ao gestor aqui.
+        </a>
+    </div>
+
+    <div class="step" id="step-1">
+        <h3 style="text-align:center; color: var(--text-main); margin-top:0;">Performance Auditada</h3>
+        <p style="text-align:center; font-size:14px; color:var(--text-muted); margin-bottom:25px;">
+            O sistema processou seu funil. Veja a diferença do volume necessário para gerar vendas:
+        </p>
+
+        <div class="dashboard-card">
+            <div class="dash-item">
+                <div class="dash-label">Antes do LST</div>
+                <div class="dash-value val-danger" id="valAnterior">1.8%</div>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="dash-item" style="background: rgba(16, 185, 129, 0.1); padding: 10px; border-radius: 8px; border: 1px solid var(--success);">
+                <div class="dash-label" style="color: var(--success);">Atual (Com LST)</div>
+                <div class="dash-value val-success" id="valAtual">5.0%</div>
+            </div>
+        </div>
+
+        <div class="info-box" style="background: rgba(16, 185, 129, 0.05); border-left-color: var(--success);">
+            <b>Impacto Direto:</b> Dobramos a sua taxa de conversão. Você costumava precisar de muito mais leads sujos para fechar um contrato. O LST filtrou os curiosos e otimizou drasticamente o seu Custo de Aquisição (CAC).
+        </div>
+
+        <button onclick="proximaEtapa(2, 50)">Avançar para Avaliação</button>
+    </div>
+
+    <div class="step" id="step-2">
+        <label>Com base nos números acima, qual o seu momento de decisão para manter ou escalar a automação?</label>
+        <select id="urgencia">
+            <option value="45">Urgente: Preciso blindar a operação e não perder leads agora.</option>
+            <option value="20">Planejamento: Quero estruturar para os próximos meses.</option>
+            <option value="0">Curiosidade: Apenas avaliando, sem pressa no momento.</option>
+        </select>
+
+        <label>De 0 a 10, qual seu nível de satisfação com o LST aplicado na sua operação?</label>
+        <select id="nps">
+            <option value="10">10 - Indispensável para minha operação</option>
+            <option value="9">9 - Muito Satisfeito</option>
+            <option value="8">8 - Satisfeito</option>
+            <option value="7">7 - Razoável</option>
+            <option value="5">Abaixo de 7</option>
+        </select>
+
+        <label>Quais clínicas e gestores você tem para indicar ao nosso ecossistema privado?</label>
+        <select id="qtdIndicacoes" onchange="verificarIndicacao()">
+            <option value="0">Nenhum no momento</option>
+            <option value="5">1 a 3 parceiros de alto nível</option>
+            <option value="10">Mais de 3 parceiros estratégicos</option>
+        </select>
+
+        <div id="bloco-indicados" style="display:none; animation: fadeIn 0.3s;">
+            <label>Informe Nome e WhatsApp dos indicados (Desbloqueia bônus especial):</label>
+            <textarea id="detalhesContatos" rows="2" placeholder="Ex: Clínica Exemplo - (11) 99999-9999"></textarea>
+        </div>
+
+        <button onclick="processarDiagnostico()" style="margin-top: 15px;">Gerar Diagnóstico Final</button>
+    </div>
+
+    <div class="loading-view" id="loadingView">
+        <div class="spinner"></div>
+        <h3 style="color: var(--accent);">Consolidando Avaliação...</h3>
+        <p style="color: var(--text-muted); font-size: 14px;">Calculando score executivo e preparando ambiente.</p>
+    </div>
+
+    <div class="step" id="step-sucesso" style="text-align: center;">
+        
+        <svg viewBox="0 0 36 36" class="circular-chart green" id="scoreChart">
+            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            <path class="circle" id="scoreCircle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            <text x="18" y="20.35" class="percentage" id="scoreText">0</text>
+        </svg>
+
+        <h3 id="textoResultadoTitulo" style="margin-top: 10px; color: var(--success); font-size: 22px;">Parabéns!</h3>
+        <p id="textoResultadoSub" style="color: var(--text-main); font-size: 15px; margin-bottom: 30px; line-height: 1.5;">
+            Você conseguiu otimizar seus resultados comerciais e o LST se mostrou <b>indispensável</b> para o crescimento da sua operação.
+        </p>
+        
+        <button class="btn-success" onclick="irParaProposta()">Quero manter a qualificação ativa</button>
+        <button class="btn-outline-danger" onclick="cancelarLST()">Parar de receber leads qualificados</button>
+    </div>
+
+</div>
+
+<script>
+    // DADOS PRÉ-CARREGADOS DO CLIENTE (Mude aqui conforme o cliente)
+    const DADOS_CLIENTE = {
+        senhaCorreta: "ALPHA2026",
+        conversaoAnterior: "1.8%",
+        conversaoAtual: "5.0%"
+    };
+
+    // Preenche a tela visual com os dados configurados acima
+    document.getElementById('valAnterior').innerText = DADOS_CLIENTE.conversaoAnterior;
+    document.getElementById('valAtual').innerText = DADOS_CLIENTE.conversaoAtual;
+
+    // Lógica da Senha
+    function validarSenha() {
+        var senha = document.getElementById('senhaAcesso').value.trim().toUpperCase();
+        if(senha === DADOS_CLIENTE.senhaCorreta) {
+            document.getElementById('step-0').classList.remove('active');
+            document.getElementById('step-1').classList.add('active');
+            document.getElementById('progressContainer').style.display = 'block';
+            atualizarProgresso(25);
+        } else {
+            alert("Acesso Negado. Chave de governança inválida.");
+        }
+    }
+
+    function proximaEtapa(etapa, progresso) {
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        document.getElementById('step-' + etapa).classList.add('active');
+        atualizarProgresso(progresso);
+    }
+
+    function atualizarProgresso(porcentagem) {
+        document.getElementById('progressBar').style.width = porcentagem + "%";
+    }
+
+    function verificarIndicacao() {
+        var val = document.getElementById('qtdIndicacoes').value;
+        document.getElementById('bloco-indicados').style.display = val !== "0" ? "block" : "none";
+    }
+
+    // O NOVO MOTOR DE CÁLCULO (Onde só a Urgência + NPS 10 = 90 pontos)
+    function processarDiagnostico() {
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        document.getElementById('progressContainer').style.display = 'none';
+        document.getElementById('loadingView').style.display = 'block';
+
+        var urgencia = parseInt(document.getElementById('urgencia').value) || 0; // 45, 20 ou 0
+        var npsSel = parseInt(document.getElementById('nps').value) || 0;
+        var indicacoes = parseInt(document.getElementById('qtdIndicacoes').value) || 0; // 0, 5 ou 10
+        
+        // Ponderação do NPS ajustada para bater os 90 pontos redondos
+        var ptsNps = (npsSel === 10) ? 45 : (npsSel >= 8 ? 25 : (npsSel === 7 ? 10 : 0));
+        
+        var scoreFinal = urgencia + ptsNps + indicacoes;
+        if(scoreFinal > 100) scoreFinal = 100; // Trava máxima
+
+        setTimeout(() => {
+            document.getElementById('loadingView').style.display = 'none';
+            mostrarSucesso(scoreFinal);
+        }, 2000);
+    }
+
+    function mostrarSucesso(score) {
+        document.getElementById('step-sucesso').classList.add('active');
+        
+        // Anima a barra circular SVG
+        setTimeout(() => {
+            document.getElementById('scoreCircle').setAttribute('stroke-dasharray', score + ', 100');
+            animarNumero('scoreText', 0, score, 1500);
+        }, 200);
+    }
+
+    function animarNumero(id, start, end, duration) {
+        let obj = document.getElementById(id);
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            obj.innerHTML = Math.floor(progress * (end - start) + start);
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    // AÇÕES DOS BOTÕES FINAIS
+    function irParaProposta() {
+        alert("O cliente clicou no botão verde. Aqui ele será direcionado para a página da Proposta (Autoatendimento)!");
+    }
+
+    function cancelarLST() {
+        if(confirm("Tem certeza que deseja PARAR de receber leads qualificados e voltar a atender curiosos no WhatsApp?")) {
+            alert("Sua solicitação de cancelamento foi registrada.");
+        }
+    }
+</script>
+
+</body>
+</html>
